@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+
+  <!-- Primary Meta Tags -->
+  <title>How We Work | INFLUXYN - YAGI Influx Solutions</title>
+  <meta name="description"
+    content="Learn how to request a demo, make payments, connect with us, and understand our project process. Plus, discover the story behind INFLUXYN.">
+
+  <!-- Fonts & Icons -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0B0B0F;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .logo,
+    .nav-links,
+    .btn,
+    .section-title {
+      font-family: 'Sora', sans-serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.6);
+      transform: scale(1.02);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: #2563EB;
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    /* ========== LINK STYLES (OVERRIDE TO WHITE) ========== */
+    a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+      transition: all 0.2s;
+    }
+
+    a:hover {
+      color: #2563EB;
+      text-decoration-color: #2563EB;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      padding: 8px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 11, 15, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0px;
+    }
+
+    .logo-icon img {
+      width: 60px;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      opacity: 0.6;
+      margin-left: 5px;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #FFFFFF;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+      background: transparent;
+      border: none;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .page-header {
+      padding: 160px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .page-header h1 {
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ========== DOCS LAYOUT ========== */
+    .docs-section {
+      padding: 40px 0 80px;
+    }
+
+    .docs-container {
+      display: flex;
+      gap: 40px;
+    }
+
+    /* Sidebar */
+    .docs-sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .docs-sidebar h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 16px;
+    }
+
+    .docs-nav {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .docs-nav li {
+      margin-bottom: 8px;
+    }
+
+    .docs-nav a {
+      display: block;
+      padding: 10px 16px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .docs-nav a:hover {
+      background: rgba(37, 99, 235, 0.1);
+      color: white;
+      text-decoration: none;
+    }
+
+    .docs-nav a.active {
+      background: rgba(37, 99, 235, 0.15);
+      color: #FFFFFF;
+      border-left-color: #2563EB;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .docs-section-block {
+      margin-bottom: 60px;
+      scroll-margin-top: 100px;
+    }
+
+    .docs-section-block h2 {
+      font-size: 32px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .docs-section-block h3 {
+      font-size: 24px;
+      margin: 32px 0 16px;
+      color: #2563EB;
+    }
+
+    .docs-section-block h4 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .docs-section-block p {
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 16px;
+    }
+
+    .docs-section-block ul,
+    .docs-section-block ol {
+      margin: 16px 0 24px 24px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .docs-section-block li {
+      margin-bottom: 8px;
+    }
+
+    /* Content links override */
+    .docs-section-block a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .docs-section-block a:hover {
+      color: #2563EB;
+      text-decoration-color: #2563EB;
+    }
+
+    .info-box {
+      background: rgba(37, 99, 235, 0.05);
+      border-left: 4px solid #2563EB;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin: 24px 0;
+    }
+
+    .info-box i {
+      color: #2563EB;
+      margin-right: 10px;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: 30px 0;
+    }
+
+    .process-step {
+      display: flex;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+
+    .process-step:hover {
+      border-color: rgba(37, 99, 235, 0.3);
+      background: rgba(37, 99, 235, 0.02);
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+    }
+
+    .step-content p {
+      margin-bottom: 0;
+    }
+
+    /* ========== ABOUT CONTENT STYLES ========== */
+    .lead {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .story-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .story-stat {
+      text-align: center;
+    }
+
+    .story-stat .number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .story-stat .label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .value-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .value-card:hover {
+      border-color: rgba(37, 99, 235, 0.4);
+      background: rgba(37, 99, 235, 0.03);
+      transform: translateY(-5px);
+    }
+
+    .value-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #2563EB;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+    }
+
+    .value-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .value-card p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .expertise-tag {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .skills-list {
+      list-style: none;
+      margin: 30px 0 0;
+      padding: 0;
+    }
+
+    .skill-item {
+      margin-bottom: 20px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #2563EB, #7C3AED);
+      border-radius: 10px;
+      width: 0%;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .team-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .team-card:hover {
+      border-color: #2563EB;
+      background: rgba(37, 99, 235, 0.03);
+    }
+
+    .team-avatar {
+      font-size: 64px;
+      color: #2563EB;
+      margin-bottom: 16px;
+    }
+
+    .team-role {
+      color: #7C3AED;
+      font-weight: 500;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .team-bio {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .team-social a {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .team-social a:hover {
+      color: #2563EB;
+    }
+
+    /* Payment method cards */
+    .payment-methods {
+      display: flex;
+      gap: 24px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .payment-card {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .payment-card i {
+      font-size: 40px;
+      color: #2563EB;
+      margin-bottom: 16px;
+    }
+
+    .payment-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+    }
+
+    /* Mobile Sidebar Toggle */
+    .docs-mobile-toggle {
+      display: none;
+      width: 100%;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-weight: 500;
+      margin-bottom: 24px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: 10px;
+    }
+
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-section a:hover {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .footer-section p {
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      background: #2563EB;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 14px;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav.show {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 15, 0.98);
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 99;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .nav.show a {
+        padding: 12px 0;
+        font-size: 1.1rem;
+      }
+
+      header .btn {
+        display: none;
+      }
+
+      .docs-container {
+        flex-direction: column;
+      }
+
+      .docs-sidebar {
+        width: 100%;
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        display: none;
+      }
+
+      .docs-sidebar.show {
+        display: block;
+      }
+
+      .docs-mobile-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .page-header h1 {
+        font-size: 42px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .footer-bottom-links {
+        justify-content: center;
+      }
+
+      .docs-section-block h2 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-header h1 {
+        font-size: 36px;
+      }
+    }
+
+    /* Cookie Popup Styles */
+    .cookie-popup {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      right: 30px;
+      max-width: 460px;
+      background: rgba(11, 11, 15, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(37, 99, 235, 0.45);
+      border-radius: 32px;
+      padding: 22px 26px;
+      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(124, 58, 237, 0.15) inset;
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s, opacity 0.4s, visibility 0.4s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cookie-popup.initial-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(30px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .cookie-popup.hidden {
+      transform: translateY(30px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cookie-popup::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 28px;
+      width: 48px;
+      height: 12px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -4px 12px rgba(37, 99, 235, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: none;
+    }
+
+    .cookie-popup::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 40px;
+      width: 20px;
+      height: 4px;
+      background: #0B0B0F;
+      border-radius: 4px;
+      transform: translateY(-50%);
+      box-shadow: inset 0 1px 2px #000;
+    }
+
+    .cookie-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cookie-icon {
+      background: rgba(37, 99, 235, 0.15);
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #2563EB;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+    }
+
+    .cookie-title {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      background: linear-gradient(135deg, #fff, #b0c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cookie-sub {
+      font-size: 13px;
+      opacity: 0.65;
+    }
+
+    .cookie-text {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .cookie-text a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cookie-text a:hover {
+      color: #7C3AED;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 14px;
+    }
+
+    .cookie-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: 24px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      background: transparent;
+      color: white;
+      border: 1.5px solid transparent;
+      text-align: center;
+    }
+
+    .cookie-btn.accept {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      box-shadow: 0 8px 20px -5px #2563EB70;
+    }
+
+    .cookie-btn.decline {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .cookie-settings {
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: 0.5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cookie-led {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #00ff88;
+      border-radius: 50%;
+      margin-left: 8px;
+      box-shadow: 0 0 12px #00ff88;
+      animation: cookiePulse 1.8s infinite;
+    }
+
+    @keyframes cookiePulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 15, 0.98);
+        backdrop-filter: blur(12px);
+        padding: 30px 20px;
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+        z-index: 999;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      header>.container>nav>div:last-child {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* ... existing styles ... */
+
+      .footer-section {
+        text-align: center;
+      }
+
+      .footer-section .logo-wrapper {
+        justify-content: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .footer-bottom-links {
+        justify-content: center;
+      }
+    }
+
+    /* Floating Premium Demo Badge */
+    .floating-premium-badge {
+      position: fixed;
+      left: 20px;
+      bottom: 140px;
+      z-index: 997;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    .premium-badge-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+      border: 1.5px solid #7C3AED;
+      border-radius: 40px;
+      padding: 10px 18px 10px 14px;
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3), 0 0 0 1px rgba(37, 99, 235, 0.2) inset;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .premium-badge-main:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.5);
+      border-color: #2563EB;
+    }
+
+    .premium-icon {
+      background: linear-gradient(145deg, #2563EB, #7C3AED);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+    }
+
+    .premium-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff, #e0d5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .premium-popup-message {
+      background: rgba(20, 20, 35, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      max-width: 220px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      position: relative;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .floating-premium-badge:hover .premium-popup-message {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .premium-popup-message p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .premium-popup-message strong {
+      color: #7C3AED;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .premium-popup-message .popup-arrow {
+      position: absolute;
+      bottom: -8px;
+      left: 20px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid rgba(20, 20, 35, 0.95);
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+    }
+
+    .popup-tag {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.2);
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      color: #a0b5ff;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    @keyframes floatBadge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .floating-premium-badge {
+        left: 12px;
+        bottom: 120px;
+      }
+
+      .premium-badge-main {
+        padding: 8px 14px 8px 10px;
+      }
+
+      .premium-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+
+      .premium-text {
+        font-size: 14px;
+      }
+
+      .premium-popup-message {
+        max-width: 180px;
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .floating-premium-badge {
+        bottom: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo-wrapper">
+          <div class="logo-icon"><img src="assets/logo.png" alt="INFLUXYN Logo"></div>
+          <div>
+            <div class="logo-text">INFLUXYN</div>
+            <div class="logo-sub">YAGI Influx Solutions</div>
+          </div>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+        <div class="nav-links" id="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="projects.html">Projects</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <a href="contact.html" class="btn btn-primary">Contact Me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container" data-aos="fade-up">
+        <h1>How We <span class="gradient-text">Work</span></h1>
+        <p>Everything you need to know about collaborating with INFLUXYN — from first contact to final delivery.</p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="docs-section">
+      <div class="container">
+        <!-- Mobile Toggle -->
+        <button class="docs-mobile-toggle" id="docsMobileToggle">
+          <span><i class="fas fa-bars" style="margin-right: 8px;"></i> On This Page</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+
+        <div class="docs-container">
+          <!-- SIDEBAR NAVIGATION -->
+          <aside class="docs-sidebar" id="docsSidebar">
+            <h4>Working With Us</h4>
+            <ul class="docs-nav">
+              <li><a href="#introduction" class="active">Introduction</a></li>
+              <li><a href="#request-demo">Request a Demo</a></li>
+              <li><a href="#payment-methods">Payment Methods</a></li>
+              <li><a href="#connect-with-us">Connect With Us</a></li>
+              <li><a href="#project-process">Project Process</a></li>
+            </ul>
+
+            <h4>About INFLUXYN</h4>
+            <ul class="docs-nav">
+              <li><a href="#our-story">Our Story</a></li>
+              <li><a href="#core-values">Core Values</a></li>
+              <li><a href="#expertise">Expertise & Skills</a></li>
+              <li><a href="#team">Founder & Team</a></li>
+            </ul>
+          </aside>
+
+          <!-- MAIN CONTENT AREA -->
+          <div class="docs-content">
+            <!-- Introduction -->
+            <section id="introduction" class="docs-section-block">
+              <h2>Introduction</h2>
+              <p>Welcome to INFLUXYN! We're thrilled you're considering us for your digital needs. This page outlines
+                exactly how we work with clients — from the first conversation to project completion and beyond.</p>
+              <div class="info-box">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Our Promise:</strong> Clear communication, transparent pricing, and results that drive your
+                business forward.
+              </div>
+              <p>Whether you need a new website, a custom application, or ongoing digital marketing support, our process
+                is designed to be straightforward and stress‑free.</p>
+            </section>
+
+            <!-- Request a Demo -->
+            <section id="request-demo" class="docs-section-block">
+              <h2>How to Request a <span class="gradient-text">Demo</span></h2>
+              <p>Seeing is believing. We offer free, no‑obligation demos to showcase our capabilities and discuss how we
+                can help your specific business.</p>
+              <h4>Three Easy Ways to Request a Demo:</h4>
+              <ol>
+                <li><strong>Fill out the contact form</strong> on our <a href="contact.html">Contact page</a> — mention
+                  "Demo Request" in the message.</li>
+                <li><strong>Send us an email</strong> directly at <a
+                    href="mailto:yagiinfluxsolutions@gmail.com">yagiinfluxsolutions@gmail.com</a> with your name and
+                  what you'd like to see.</li>
+                <li><strong>WhatsApp us</strong> at <a href="https://wa.me/94750348396">+94 75 034 8396</a> — we'll
+                  respond within a few hours during business hours.</li>
+              </ol>
+              <div class="info-box">
+                <i class="fas fa-clock"></i>
+                <strong>What to expect:</strong> We'll schedule a 20‑30 minute video call (or phone call) to understand
+                your needs and walk you through relevant examples from our portfolio.
+              </div>
+            </section>
+
+            <!-- Payment Methods -->
+            <section id="payment-methods" class="docs-section-block">
+              <h2>Payment <span class="gradient-text">Methods</span></h2>
+              <p>We keep payments simple and secure. We accept two primary methods:</p>
+
+              <div class="payment-methods">
+                <div class="payment-card">
+                  <i class="fas fa-hand-holding-usd"></i>
+                  <h4>Cash in Hand</h4>
+                  <p>For local clients in Colombo and surrounding areas, we accept cash payments upon invoice. A receipt
+                    will be provided immediately.</p>
+                </div>
+                <div class="payment-card">
+                  <i class="fas fa-university"></i>
+                  <h4>Online Bank Transfer</h4>
+                  <p>Direct deposit to our bank account. Banking details will be included on your invoice. Transfers
+                    clear within 1‑2 business days.</p>
+                </div>
+              </div>
+
+              <p><strong>Please note:</strong> We do not accept credit cards at this time. All invoices are
+                payable within 7 days unless otherwise agreed. A 50% deposit is required to begin work, with the balance
+                due upon project completion and before final delivery.</p>
+            </section>
+
+            <!-- Connect With Us -->
+            <section id="connect-with-us" class="docs-section-block">
+              <h2>How to <span class="gradient-text">Connect</span> With Us</h2>
+              <p>We're always happy to chat. Here's every way you can reach us:</p>
+
+              <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 16px;"><i class="fas fa-envelope" style="width: 24px; color: #2563EB;"></i>
+                  <strong>Email:</strong> <a
+                    href="mailto:yagiinfluxsolutions@gmail.com">yagiinfluxsolutions@gmail.com</a> (Response within 24
+                  hours)</li>
+                <li style="margin-bottom: 16px;"><i class="fab fa-whatsapp" style="width: 24px; color: #25D366;"></i>
+                  <strong>WhatsApp:</strong> <a href="https://wa.me/94750348396">+94 75 034 8396</a> (Quickest response
+                  during business hours)</li>
+                <li style="margin-bottom: 16px;"><i class="fas fa-phone-alt" style="width: 24px; color: #2563EB;"></i>
+                  <strong>Phone:</strong> <a href="tel:+94750348396">075 034 8396</a> (Mon‑Fri, 9am‑6pm)</li>
+                <li style="margin-bottom: 16px;"><i class="fab fa-facebook-f" style="width: 24px; color: #1877F2;"></i>
+                  <strong>Facebook:</strong> <a href="https://www.facebook.com/share/1gZJbpxYVM/">INFLUXYN Page</a></li>
+                <li style="margin-bottom: 16px;"><i class="fab fa-linkedin-in" style="width: 24px; color: #0A66C2;"></i>
+                  <strong>LinkedIn:</strong> <a href="https://lk.linkedin.com/in/yagika-silva-b1b6ab254">Yagika
+                    Silva</a></li>
+              </ul>
+
+              <div class="info-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <strong>Visit us (by appointment only):</strong> 92/38, St Mary's Lane, Mattakkuliya, Colombo 15, Sri
+                Lanka.
+              </div>
+            </section>
+
+            <!-- Project Process -->
+            <section id="project-process" class="docs-section-block">
+              <h2>Our <span class="gradient-text">Project Process</span></h2>
+              <p>We follow a clear, collaborative process to ensure your project stays on track and exceeds
+                expectations.</p>
+
+              <div class="process-steps">
+                <div class="process-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>Discovery & Consultation</h4>
+                    <p>We start with a free consultation to understand your goals, target audience, and specific
+                      requirements. We'll ask questions, take notes, and provide initial recommendations.</p>
+                  </div>
+                </div>
+                <div class="process-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>Proposal & Agreement</h4>
+                    <p>Based on our discussion, we'll send a detailed proposal outlining the scope, timeline,
+                      deliverables, and investment. Once approved and the deposit is received, we schedule your project.
+                    </p>
+                  </div>
+                </div>
+                <div class="process-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>Design & Development</h4>
+                    <p>We get to work! For websites, you'll receive design mockups for feedback. For other projects,
+                      we'll provide regular progress updates. You're involved at key milestones.</p>
+                  </div>
+                </div>
+                <div class="process-step">
+                  <div class="step-number">4</div>
+                  <div class="step-content">
+                    <h4>Review & Revisions</h4>
+                    <p>You'll review the work and we'll make adjustments based on your feedback. Our packages include a
+                      set number of revision rounds to ensure you're thrilled with the result.</p>
+                  </div>
+                </div>
+                <div class="process-step">
+                  <div class="step-number">5</div>
+                  <div class="step-content">
+                    <h4>Launch & Handover</h4>
+                    <p>Once you give final approval and the remaining balance is cleared, we launch your website or
+                      deliver the final files. We'll provide any necessary training or documentation.</p>
+                  </div>
+                </div>
+                <div class="process-step">
+                  <div class="step-number">6</div>
+                  <div class="step-content">
+                    <h4>Ongoing Support</h4>
+                    <p>Our relationship doesn't end at launch. We offer maintenance packages and are always available
+                      for future updates or new projects.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ========== OUR STORY ========== -->
+            <section id="our-story" class="docs-section-block story-section">
+              <h2>Where <span class="gradient-text">Innovation</span> Flows</h2>
+              <p class="lead">YAGI Influx Solutions — Founded with a vision to transform digital experiences.</p>
+              <p>Founded in 2024, YAGI Influx Solutions emerged from a passion for creating impactful digital solutions
+                that drive real business growth. What started as a solo venture has evolved into a trusted technology
+                partner for businesses across multiple industries.</p>
+              <p>Our journey began with a simple belief: technology should work for people, not the other way around.
+                This philosophy drives everything we do — from crafting intuitive websites to developing powerful custom
+                software solutions that solve real business challenges.</p>
+              <p>Today, we're proud to have delivered over 15 successful projects, helping businesses expand their
+                digital footprint and achieve measurable results. Our commitment to excellence, innovation, and client
+                success remains unwavering.</p>
+
+              <div class="story-stats">
+                <div class="story-stat">
+                  <div class="number">2024</div>
+                  <div class="label">Founded</div>
+                </div>
+                <div class="story-stat">
+                  <div class="number">10+</div>
+                  <div class="label">Projects Delivered</div>
+                </div>
+                <div class="story-stat">
+                  <div class="number">15+</div>
+                  <div class="label">Happy Clients</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ========== CORE VALUES ========== -->
+            <section id="core-values" class="docs-section-block values-section">
+              <h2>Our <span class="gradient-text">Core Values</span></h2>
+              <p class="section-subtitle">The principles that guide everything we do</p>
+
+              <div class="values-grid">
+                <div class="value-card">
+                  <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                  <h3>Innovation First</h3>
+                  <p>We constantly explore new technologies and approaches to deliver cutting-edge solutions that give
+                    our clients a competitive edge.</p>
+                </div>
+                <div class="value-card">
+                  <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                  <h3>Client Partnership</h3>
+                  <p>We believe in building lasting relationships. Your success is our success, and we're committed to
+                    being your long-term technology partner.</p>
+                </div>
+                <div class="value-card">
+                  <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                  <h3>Quality & Security</h3>
+                  <p>We never compromise on quality. Every line of code, every design element is crafted with precision
+                    and security in mind.</p>
+                </div>
+                <div class="value-card">
+                  <div class="value-icon"><i class="fas fa-rocket"></i></div>
+                  <h3>Results Driven</h3>
+                  <p>We measure our success by the results we deliver. Your growth and ROI are our primary metrics for
+                    success.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ========== EXPERTISE & SKILLS ========== -->
+            <section id="expertise" class="docs-section-block expertise-section">
+              <h2>Our <span class="gradient-text">Expertise</span> & Skills</h2>
+              <p>With years of experience across the digital landscape, we bring a comprehensive skill set to every
+                project. Our expertise spans the full development lifecycle — from initial concept and design to
+                deployment and ongoing optimization.</p>
+              <p>We specialize in creating custom WordPress solutions, responsive web applications, and business-focused
+                software that drives efficiency and growth.</p>
+
+              <div class="expertise-tags">
+                <span class="expertise-tag">WordPress Development</span>
+                <span class="expertise-tag">Custom Theme Development</span>
+                <span class="expertise-tag">WooCommerce</span>
+                <span class="expertise-tag">PHP Development</span>
+                <span class="expertise-tag">JavaScript/ES6+</span>
+                <span class="expertise-tag">React.js</span>
+                <span class="expertise-tag">UI/UX Design</span>
+                <span class="expertise-tag">SEO Optimization</span>
+                <span class="expertise-tag">API Integration</span>
+                <span class="expertise-tag">Digital Marketing</span>
+                <span class="expertise-tag">Firebase</span>
+              </div>
+
+              <ul class="skills-list">
+                <li class="skill-item">
+                  <div class="skill-header"><span>WordPress Development</span><span>95%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" style="width:95%"></div>
+                  </div>
+                </li>
+                <li class="skill-item">
+                  <div class="skill-header"><span>Web Design & UI/UX</span><span>90%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" style="width:90%"></div>
+                  </div>
+                </li>
+                <li class="skill-item">
+                  <div class="skill-header"><span>JavaScript & Frontend</span><span>85%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" style="width:85%"></div>
+                  </div>
+                </li>
+                <li class="skill-item">
+                  <div class="skill-header"><span>PHP & Backend</span><span>80%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" style="width:80%"></div>
+                  </div>
+                </li>
+                <li class="skill-item">
+                  <div class="skill-header"><span>SEO & Digital Marketing</span><span>85%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" style="width:85%"></div>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- ========== TEAM / FOUNDER ========== -->
+            <section id="team" class="docs-section-block team-section">
+              <h2>Meet the <span class="gradient-text">Founder</span></h2>
+              <p class="section-subtitle">The visionary behind YAGI Influx Solutions</p>
+
+              <div class="team-grid">
+                <div class="team-card">
+                  <div class="team-avatar"><i class="fas fa-user-circle"></i></div>
+                  <h3>Asantha Yagika Silva</h3>
+                  <div class="team-role">Founder & Lead Developer</div>
+                  <p class="team-bio">With over 3+ years of experience in web development and IT solutions, Yagika brings
+                    a unique blend of technical expertise and strategic thinking to every project.</p>
+                  <div class="team-social">
+                    <a href="https://lk.linkedin.com/in/yagika-silva-b1b6ab254"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/share/1gZJbpxYVM/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/94750348396"><i class="fab fa-whatsapp"></i></a>
+                  </div>
+                </div>
+                <div class="team-card">
+                  <div class="team-avatar"><i class="fas fa-users"></i></div>
+                  <h3>Join Our Team</h3>
+                  <div class="team-role">We're Growing</div>
+                  <p class="team-bio">We're always looking for talented individuals who share our passion for innovation
+                    and excellence.</p>
+                  <div class="team-social">
+                    <a href="mailto:yagiinfluxsolutions@gmail.com"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+                <div class="team-card">
+                  <div class="team-avatar"><i class="fas fa-handshake"></i></div>
+                  <h3>Trusted Partners</h3>
+                  <div class="team-role">Collaboration Network</div>
+                  <p class="team-bio">We collaborate with a network of trusted designers, developers, and marketing
+                    specialists to deliver comprehensive solutions.</p>
+                  <div class="team-social">
+                    <a href="contact.html"><i class="fas fa-arrow-right"></i></a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-section">
+          <div class="logo-wrapper" style="margin-bottom: 16px;">
+            <div class="logo-icon"><img src="assets/logo.png" alt="Logo"></div>
+            <h3>INFLUXYN</h3><br>
+          </div>
+          <p style="opacity: 0.6; font-size: 14px;">YAGI Influx Solutions — Engineering Smart Systems. Powering Digital
+            Flow.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="comunity.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>92/38, St Mary's Lane</p>
+          <p>Mattakkuliya, Colombo 15</p>
+          <p>Sri Lanka.</p>
+          <p>Phone: (075) 034-8396</p>
+          <p>Email: yagiinfluxsolutions@gmail.com</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1gZJbpxYVM/" aria-label="Facebook"><i
+                class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/94750348396?text=Hi" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://lk.linkedin.com/in/yagika-silva-b1b6ab254" aria-label="LinkedIn"><i
+                class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.tiktok.com/@yagiinfluxsolutions" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 <b>INFLUXYN</b> by YAGI Influx Solutions. All rights reserved. — "Where Innovation Flows"</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="help.html">Help Center</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Popup -->
+  <div class="cookie-popup initial-hidden" id="cookiePopup">
+    <div class="cookie-header">
+      <div class="cookie-icon"><i class="fas fa-microchip"></i></div>
+      <div>
+        <div class="cookie-title">Plug into cookies? <span class="cookie-led"></span></div>
+        <div class="cookie-sub">USB · data flow optimized</div>
+      </div>
+    </div>
+    <div class="cookie-text">
+      We use essential cookies to ensure our site flows smoothly. By clicking "Accept & Plug", you agree to our use of
+      cookies for analytics and personalization.
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-btn accept" id="acceptCookiesBtn"><i class="fas fa-plug"
+          style="margin-right: 8px;"></i>Accept & Plug</button>
+      <button class="cookie-btn decline" id="declineCookiesBtn"><i class="fas fa-times"
+          style="margin-right: 6px;"></i>Decline</button>
+    </div>
+    <div class="cookie-settings" id="cookieSettingsToggle">
+      <i class="fas fa-sliders-h"></i> <span>Customize · only necessary</span>
+    </div>
+  </div>
+  <!-- Floating Premium Demo Badge -->
+  <div class="floating-premium-badge">
+    <div class="premium-popup-message">
+      <strong>✨ Premium Demos</strong>
+      <p>QueueFlow • Fork & Flame • Wedding Share — experience innovation in action.</p>
+      <div>
+        <span class="popup-tag">Queue Management</span>
+        <span class="popup-tag">Restaurant</span>
+        <span class="popup-tag">Photo Sharing</span>
+      </div>
+      <div class="popup-arrow"></div>
+    </div>
+    <a href="demo.html" class="premium-badge-main">
+      <span class="premium-icon">
+        <i class="fas fa-crown"></i>
+      </span>
+      <span class="premium-text">Premium Demos</span>
+    </a>
+  </div>
+
+  <!-- Floating Premium Demo Badge -->
+  <div class="floating-premium-badge">
+    <div class="premium-popup-message">
+      <strong>✨ Premium Demos</strong>
+      <p>QueueFlow • Fork & Flame • Wedding Share — experience innovation in action.</p>
+      <div>
+        <span class="popup-tag">Queue Management</span>
+        <span class="popup-tag">Restaurant</span>
+        <span class="popup-tag">Photo Sharing</span>
+      </div>
+      <div class="popup-arrow"></div>
+    </div>
+    <a href="demo.html" class="premium-badge-main">
+      <span class="premium-icon">
+        <i class="fas fa-crown"></i>
+      </span>
+      <span class="premium-text">Premium Demos</span>
+    </a>
+  </div>
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('nav');
+    navToggle.addEventListener('click', () => nav.classList.toggle('show'));
+
+    // Mobile docs sidebar toggle
+    const mobileToggle = document.getElementById('docsMobileToggle');
+    const sidebar = document.getElementById('docsSidebar');
+    mobileToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('show');
+      const icon = mobileToggle.querySelector('.fa-chevron-down');
+      icon.style.transform = sidebar.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    // Smooth scroll and active link highlighting
+    const sidebarLinks = document.querySelectorAll('.docs-nav a');
+    const sections = document.querySelectorAll('.docs-section-block');
+
+    function setActiveLink() {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      sidebarLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', setActiveLink);
+    window.addEventListener('load', setActiveLink);
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+          if (window.innerWidth <= 992) {
+            sidebar.classList.remove('show');
+            const icon = mobileToggle.querySelector('.fa-chevron-down');
+            icon.style.transform = 'rotate(0deg)';
+          }
+        }
+      });
+    });
+
+    // Cookie consent
+    (function () {
+      const popup = document.getElementById('cookiePopup');
+      const acceptBtn = document.getElementById('acceptCookiesBtn');
+      const declineBtn = document.getElementById('declineCookiesBtn');
+      const settingsToggle = document.getElementById('cookieSettingsToggle');
+
+      const consent = localStorage.getItem('influxyn_cookie_consent');
+      if (!consent) {
+        setTimeout(() => popup.classList.remove('initial-hidden'), 500);
+      }
+
+      function handleAccept() {
+        localStorage.setItem('influxyn_cookie_consent', 'accepted');
+        popup.classList.add('hidden');
+      }
+      function handleDecline() {
+        localStorage.setItem('influxyn_cookie_consent', 'declined');
+        popup.classList.add('hidden');
+      }
+
+      if (acceptBtn) acceptBtn.addEventListener('click', handleAccept);
+      if (declineBtn) declineBtn.addEventListener('click', handleDecline);
+      if (settingsToggle) {
+        settingsToggle.addEventListener('click', () => {
+          alert('⚙️ Cookie settings: We only use necessary functional cookies. (demo)');
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

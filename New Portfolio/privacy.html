@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+
+  <!-- Primary Meta Tags -->
+  <title>Privacy Policy | INFLUXYN - YAGI Influx Solutions</title>
+  <meta name="description"
+    content="INFLUXYN Privacy Policy – Learn how we collect, use, and protect your personal information when you use our services.">
+
+  <!-- Fonts & Icons -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <style>
+    /* ========== GLOBAL STYLES (same as main site) ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0B0B0F;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .logo,
+    .nav-links,
+    .btn,
+    .section-title {
+      font-family: 'Sora', sans-serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.6);
+      transform: scale(1.02);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: #2563EB;
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    /* ========== HEADER (same) ========== */
+    header {
+      padding: 8px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 11, 15, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0px;
+    }
+
+    .logo-icon img {
+      width: 60px;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      opacity: 0.6;
+      margin-left: 5px;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #2563EB;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+      background: transparent;
+      border: none;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .page-header {
+      padding: 160px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .page-header h1 {
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ========== POLICY CONTENT ========== */
+    .policy-section {
+      padding: 60px 0;
+    }
+
+    .policy-content {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 32px;
+      padding: 48px;
+      backdrop-filter: blur(10px);
+    }
+
+    .policy-content h2 {
+      font-size: 28px;
+      margin: 40px 0 20px;
+      color: #fff;
+    }
+
+    .policy-content h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .policy-content h3 {
+      font-size: 20px;
+      margin: 30px 0 15px;
+      color: #2563EB;
+    }
+
+    .policy-content p {
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .policy-content ul,
+    .policy-content ol {
+      margin: 16px 0 24px 24px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .policy-content li {
+      margin-bottom: 8px;
+    }
+
+    .policy-content a {
+      color: #7C3AED;
+      text-decoration: none;
+    }
+
+    .policy-content a:hover {
+      text-decoration: underline;
+    }
+
+    .policy-content .last-updated {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 14px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .highlight-box {
+      background: rgba(37, 99, 235, 0.05);
+      border-left: 4px solid #2563EB;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin: 24px 0;
+    }
+
+    /* ========== FOOTER (same) ========== */
+    footer {
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: 10px;
+    }
+
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-section a:hover {
+      color: #2563EB;
+    }
+
+    .footer-section p {
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      background: #2563EB;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 14px;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav.show {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 15, 0.98);
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 99;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .nav.show a {
+        padding: 12px 0;
+        font-size: 1.1rem;
+      }
+
+      header .btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .page-header h1 {
+        font-size: 42px;
+      }
+
+      .policy-content {
+        padding: 32px 24px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .footer-bottom-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .policy-content h2 {
+        font-size: 24px;
+      }
+    }
+
+    /* Cookie Popup Styles (same as main) */
+    .cookie-popup {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      right: 30px;
+      max-width: 460px;
+      background: rgba(11, 11, 15, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(37, 99, 235, 0.45);
+      border-radius: 32px;
+      padding: 22px 26px;
+      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(124, 58, 237, 0.15) inset;
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s, visibility 0.4s;
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cookie-popup.initial-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(30px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .cookie-popup.hidden {
+      transform: translateY(30px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cookie-popup::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 28px;
+      width: 48px;
+      height: 12px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -4px 12px rgba(37, 99, 235, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: none;
+    }
+
+    .cookie-popup::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 40px;
+      width: 20px;
+      height: 4px;
+      background: #0B0B0F;
+      border-radius: 4px;
+      transform: translateY(-50%);
+      box-shadow: inset 0 1px 2px #000;
+    }
+
+    .cookie-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cookie-icon {
+      background: rgba(37, 99, 235, 0.15);
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #2563EB;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+    }
+
+    .cookie-title {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      background: linear-gradient(135deg, #fff, #b0c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cookie-sub {
+      font-size: 13px;
+      opacity: 0.65;
+    }
+
+    .cookie-text {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .cookie-text a {
+      color: #7C3AED;
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 14px;
+    }
+
+    .cookie-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: 24px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      background: transparent;
+      color: white;
+      border: 1.5px solid transparent;
+      text-align: center;
+    }
+
+    .cookie-btn.accept {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      box-shadow: 0 8px 20px -5px #2563EB70;
+    }
+
+    .cookie-btn.decline {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .cookie-settings {
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: 0.5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cookie-led {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #00ff88;
+      border-radius: 50%;
+      margin-left: 8px;
+      box-shadow: 0 0 12px #00ff88;
+      animation: cookiePulse 1.8s infinite;
+    }
+
+    @keyframes cookiePulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 15, 0.98);
+        backdrop-filter: blur(12px);
+        padding: 30px 20px;
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+        z-index: 999;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      header>.container>nav>div:last-child {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* ... existing styles ... */
+
+      .footer-section {
+        text-align: center;
+      }
+
+      .footer-section .logo-wrapper {
+        justify-content: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .footer-bottom-links {
+        justify-content: center;
+      }
+    }
+
+    /* Floating Premium Demo Badge */
+    .floating-premium-badge {
+      position: fixed;
+      left: 20px;
+      bottom: 140px;
+      z-index: 997;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    .premium-badge-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+      border: 1.5px solid #7C3AED;
+      border-radius: 40px;
+      padding: 10px 18px 10px 14px;
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3), 0 0 0 1px rgba(37, 99, 235, 0.2) inset;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .premium-badge-main:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.5);
+      border-color: #2563EB;
+    }
+
+    .premium-icon {
+      background: linear-gradient(145deg, #2563EB, #7C3AED);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+    }
+
+    .premium-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff, #e0d5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .premium-popup-message {
+      background: rgba(20, 20, 35, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      max-width: 220px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      position: relative;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .floating-premium-badge:hover .premium-popup-message {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .premium-popup-message p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .premium-popup-message strong {
+      color: #7C3AED;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .premium-popup-message .popup-arrow {
+      position: absolute;
+      bottom: -8px;
+      left: 20px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid rgba(20, 20, 35, 0.95);
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+    }
+
+    .popup-tag {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.2);
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      color: #a0b5ff;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    @keyframes floatBadge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .floating-premium-badge {
+        left: 12px;
+        bottom: 120px;
+      }
+
+      .premium-badge-main {
+        padding: 8px 14px 8px 10px;
+      }
+
+      .premium-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+
+      .premium-text {
+        font-size: 14px;
+      }
+
+      .premium-popup-message {
+        max-width: 180px;
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .floating-premium-badge {
+        bottom: 100px;
+      }
+    }
+
+    /* Floating Premium Demo Badge */
+    .floating-premium-badge {
+      position: fixed;
+      left: 20px;
+      bottom: 140px;
+      z-index: 997;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    .premium-badge-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+      border: 1.5px solid #7C3AED;
+      border-radius: 40px;
+      padding: 10px 18px 10px 14px;
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3), 0 0 0 1px rgba(37, 99, 235, 0.2) inset;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .premium-badge-main:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.5);
+      border-color: #2563EB;
+    }
+
+    .premium-icon {
+      background: linear-gradient(145deg, #2563EB, #7C3AED);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+    }
+
+    .premium-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff, #e0d5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .premium-popup-message {
+      background: rgba(20, 20, 35, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      max-width: 220px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      position: relative;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .floating-premium-badge:hover .premium-popup-message {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .premium-popup-message p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .premium-popup-message strong {
+      color: #7C3AED;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .premium-popup-message .popup-arrow {
+      position: absolute;
+      bottom: -8px;
+      left: 20px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid rgba(20, 20, 35, 0.95);
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+    }
+
+    .popup-tag {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.2);
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      color: #a0b5ff;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    @keyframes floatBadge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .floating-premium-badge {
+        left: 12px;
+        bottom: 120px;
+      }
+
+      .premium-badge-main {
+        padding: 8px 14px 8px 10px;
+      }
+
+      .premium-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+
+      .premium-text {
+        font-size: 14px;
+      }
+
+      .premium-popup-message {
+        max-width: 180px;
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .floating-premium-badge {
+        bottom: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo-wrapper">
+          <div class="logo-icon"><img src="assets/logo.png" alt="INFLUXYN Logo"></div>
+          <div>
+            <div class="logo-text">INFLUXYN</div>
+            <div class="logo-sub">YAGI Influx Solutions</div>
+          </div>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+        <div class="nav-links" id="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="projects.html">Projects</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <a href="contact.html" class="btn btn-primary">Contact Me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container" data-aos="fade-up">
+        <h1>Privacy <span class="gradient-text">Policy</span></h1>
+        <p>Your privacy is important to us. This policy explains how we handle your personal information.</p>
+      </div>
+    </section>
+
+    <!-- POLICY CONTENT -->
+    <section class="policy-section">
+      <div class="container">
+        <div class="policy-content" data-aos="fade-up" data-aos-delay="100">
+          <div class="last-updated">
+            <i class="far fa-calendar-alt"></i> Last Updated: April 18, 2026
+          </div>
+
+          <h2>1. Introduction</h2>
+          <p>INFLUXYN ("we", "our", "us") is operated by YAGI Influx Solutions, based in Colombo, Sri Lanka. We are
+            committed to protecting your personal data and respecting your privacy. This Privacy Policy explains how we
+            collect, use, disclose, and safeguard your information when you visit our website
+            <strong>influxyn.com</strong> or use our services.
+          </p>
+          <p>By using our website, you consent to the practices described in this policy. If you do not agree, please
+            discontinue use.</p>
+
+          <h2>2. Information We Collect</h2>
+          <h3>2.1 Personal Information You Provide</h3>
+          <p>We may collect personally identifiable information that you voluntarily provide when you:</p>
+          <ul>
+            <li>Fill out contact forms or request a quote</li>
+            <li>Subscribe to our newsletter</li>
+            <li>Communicate with us via email, phone, or chat</li>
+            <li>Create an account (if applicable)</li>
+          </ul>
+          <p>This may include your name, email address, phone number, company name, and any other details you choose to
+            share.</p>
+
+          <h3>2.2 Automatically Collected Information</h3>
+          <p>When you visit our site, we automatically collect certain information via cookies and similar technologies:
+          </p>
+          <ul>
+            <li><strong>Log Data:</strong> IP address, browser type, operating system, referring URLs, pages viewed, and
+              timestamps.</li>
+            <li><strong>Device Information:</strong> Device type, screen resolution, and unique device identifiers.</li>
+            <li><strong>Usage Data:</strong> How you interact with our website (clicks, scrolls, time on page).</li>
+          </ul>
+          <p>We use this data for analytics, security, and improving user experience.</p>
+
+          <div class="highlight-box">
+            <i class="fas fa-shield-alt" style="color: #2563EB; margin-right: 8px;"></i>
+            <strong>Important:</strong> We do not sell, rent, or trade your personal information to third parties for
+            their marketing purposes.
+          </div>
+
+          <h2>3. Cookies and Tracking Technologies</h2>
+          <p>We use cookies and similar technologies to enhance your browsing experience. You can manage your cookie
+            preferences through our cookie banner or your browser settings.</p>
+          <h3>Types of Cookies We Use:</h3>
+          <ul>
+            <li><strong>Necessary Cookies:</strong> Essential for website functionality (e.g., session management,
+              security). These cannot be disabled.</li>
+            <li><strong>Analytics Cookies:</strong> Help us understand how visitors use our site (e.g., Google
+              Analytics). Enabled only with your consent.</li>
+            <li><strong>Marketing Cookies:</strong> Used to deliver relevant advertisements and power our chatbot
+              (Botpress). Enabled only with your consent.</li>
+          </ul>
+          <p>You can change your consent at any time by clicking the shield icon at the bottom left of the screen.</p>
+
+          <h2>4. How We Use Your Information</h2>
+          <p>We use the information we collect for the following purposes:</p>
+          <ul>
+            <li>To provide, operate, and maintain our website and services</li>
+            <li>To respond to your inquiries and provide customer support</li>
+            <li>To send administrative information, updates, and marketing communications (with your consent)</li>
+            <li>To analyse usage trends and improve our website's performance and content</li>
+            <li>To detect, prevent, and address technical issues or security breaches</li>
+            <li>To comply with legal obligations</li>
+          </ul>
+
+          <h2>5. Third-Party Services</h2>
+          <p>We may employ third-party companies and individuals to facilitate our services. These third parties have
+            access to your personal information only to perform specific tasks on our behalf and are obligated not to
+            disclose or use it for any other purpose.</p>
+          <h3>Key Third Parties:</h3>
+          <ul>
+            <li><strong>Botpress:</strong> Powers our AI chatbot. Interaction data may be processed according to
+              Botpress's privacy policy.</li>
+            <li><strong>Google Fonts & Font Awesome:</strong> For typography and icons (may collect usage data).</li>
+            <li><strong>Analytics Providers (future):</strong> We may use Google Analytics or similar tools (only with
+              your consent).</li>
+            <li><strong>Hosting & Infrastructure:</strong> Our website is hosted on Netlify / similar platforms; server
+              logs may include IP addresses.</li>
+          </ul>
+          <p>We encourage you to review the privacy policies of these third-party services.</p>
+
+          <h2>6. Data Retention</h2>
+          <p>We retain personal information only for as long as necessary to fulfil the purposes outlined in this
+            policy, unless a longer retention period is required by law. When we no longer need your data, we will
+            securely delete or anonymise it.</p>
+
+          <h2>7. Your Rights & Choices</h2>
+          <p>Depending on your location, you may have certain rights regarding your personal data, including:</p>
+          <ul>
+            <li><strong>Access:</strong> Request a copy of the data we hold about you.</li>
+            <li><strong>Rectification:</strong> Correct inaccurate or incomplete information.</li>
+            <li><strong>Erasure:</strong> Request deletion of your data (subject to legal obligations).</li>
+            <li><strong>Objection/Restriction:</strong> Object to or restrict certain processing activities.</li>
+            <li><strong>Data Portability:</strong> Receive your data in a structured, machine-readable format.</li>
+            <li><strong>Withdraw Consent:</strong> Withdraw consent for cookies/marketing at any time.</li>
+          </ul>
+          <p>To exercise any of these rights, please contact us using the details below.</p>
+
+          <h2>8. International Data Transfers</h2>
+          <p>Your information may be transferred to and maintained on servers located outside of your country. We take
+            appropriate safeguards to ensure your data remains protected in accordance with this Privacy Policy and
+            applicable laws.</p>
+
+          <h2>9. Children's Privacy</h2>
+          <p>Our services are not directed to individuals under the age of 16. We do not knowingly collect personal
+            information from children. If you believe a child has provided us with personal data, please contact us
+            immediately.</p>
+
+          <h2>10. Changes to This Privacy Policy</h2>
+          <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new
+            policy on this page and updating the "Last Updated" date. We encourage you to review this policy
+            periodically.</p>
+
+          <h2>11. Contact Us</h2>
+          <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices,
+            please contact us at:</p>
+          <ul style="list-style: none; margin-left: 0;">
+            <li><i class="fas fa-envelope" style="width: 20px; color: #2563EB;"></i> <strong>Email:</strong> <a
+                href="mailto:yagiinfluxsolutions@gmail.com">yagiinfluxsolutions@gmail.com</a></li>
+            <li><i class="fas fa-phone-alt" style="width: 20px; color: #2563EB;"></i> <strong>Phone:</strong> +94 75 034
+              8396</li>
+            <li><i class="fas fa-map-marker-alt" style="width: 20px; color: #2563EB;"></i> <strong>Address:</strong>
+              92/38, St Mary's Lane, Mattakkuliya, Colombo 15, Sri Lanka</li>
+          </ul>
+          <p style="margin-top: 20px;">We will respond to all legitimate requests within 30 days.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-section">
+          <div class="logo-wrapper" style="margin-bottom: 16px;">
+            <div class="logo-icon"><img src="assets/logo.png" alt="Logo"></div>
+            <h3>INFLUXYN</h3><br>
+          </div>
+          <p style="opacity: 0.6; font-size: 14px;">YAGI Influx Solutions — Engineering Smart Systems. Powering Digital
+            Flow.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="comunity.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>92/38, St Mary's Lane</p>
+          <p>Mattakkuliya, Colombo 15</p>
+          <p>Sri Lanka.</p>
+          <p>Phone: (075) 034-8396</p>
+          <p>Email: yagiinfluxsolutions@gmail.com</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1gZJbpxYVM/" aria-label="Facebook"><i
+                class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/94750348396?text=Hi" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://lk.linkedin.com/in/yagika-silva-b1b6ab254" aria-label="LinkedIn"><i
+                class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.tiktok.com/@yagiinfluxsolutions" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 <b>INFLUXYN</b> by YAGI Influx Solutions. All rights reserved. — "Where Innovation Flows"</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="help.html">Help Center</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Popup (functional, same as main site) -->
+  <div class="cookie-popup initial-hidden" id="cookiePopup">
+    <div class="cookie-header">
+      <div class="cookie-icon"><i class="fas fa-microchip"></i></div>
+      <div>
+        <div class="cookie-title">Plug into cookies? <span class="cookie-led"></span></div>
+        <div class="cookie-sub">USB · data flow optimized</div>
+      </div>
+    </div>
+    <div class="cookie-text">
+      We use essential cookies to ensure our site flows smoothly. By clicking “Accept & Plug”, you agree to our use of
+      cookies for analytics and personalization.
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-btn accept" id="acceptCookiesBtn"><i class="fas fa-plug"
+          style="margin-right: 8px;"></i>Accept & Plug</button>
+      <button class="cookie-btn decline" id="declineCookiesBtn"><i class="fas fa-times"
+          style="margin-right: 6px;"></i>Decline</button>
+    </div>
+    <div class="cookie-settings" id="cookieSettingsToggle">
+      <i class="fas fa-sliders-h"></i> <span>Customize · only necessary</span>
+    </div>
+  </div>
+
+  <!-- Floating Premium Demo Badge -->
+  <div class="floating-premium-badge">
+    <div class="premium-popup-message">
+      <strong>✨ Premium Demos</strong>
+      <p>QueueFlow • Fork & Flame • Wedding Share — experience innovation in action.</p>
+      <div>
+        <span class="popup-tag">Queue Management</span>
+        <span class="popup-tag">Restaurant</span>
+        <span class="popup-tag">Photo Sharing</span>
+      </div>
+      <div class="popup-arrow"></div>
+    </div>
+    <a href="demo.html" class="premium-badge-main">
+      <span class="premium-icon">
+        <i class="fas fa-crown"></i>
+      </span>
+      <span class="premium-text">Premium Demos</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('nav');
+    navToggle.addEventListener('click', () => nav.classList.toggle('show'));
+
+    // Cookie consent (simplified demo – same as main)
+    (function () {
+      const popup = document.getElementById('cookiePopup');
+      const acceptBtn = document.getElementById('acceptCookiesBtn');
+      const declineBtn = document.getElementById('declineCookiesBtn');
+      const settingsToggle = document.getElementById('cookieSettingsToggle');
+
+      const consent = localStorage.getItem('influxyn_cookie_consent');
+      if (!consent) {
+        setTimeout(() => popup.classList.remove('initial-hidden'), 500);
+      }
+
+      function handleAccept() {
+        localStorage.setItem('influxyn_cookie_consent', 'accepted');
+        popup.classList.add('hidden');
+      }
+      function handleDecline() {
+        localStorage.setItem('influxyn_cookie_consent', 'declined');
+        popup.classList.add('hidden');
+      }
+
+      if (acceptBtn) acceptBtn.addEventListener('click', handleAccept);
+      if (declineBtn) declineBtn.addEventListener('click', handleDecline);
+      if (settingsToggle) {
+        settingsToggle.addEventListener('click', () => {
+          alert('⚙️ Cookie settings: We only use necessary functional cookies. (demo)');
+        });
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

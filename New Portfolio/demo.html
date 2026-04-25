@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+
+    <title>Demo Showcase | INFLUXYN – QueueFlow, Fork & Flame, Wedding Share</title>
+    <meta name="description"
+        content="Explore INFLUXYN's innovative demo projects: QueueFlow (queue management), Fork & Flame (restaurant self‑service), and Wedding Share (live photo sharing).">
+
+    <!-- Fonts & Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0B0B0F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .logo,
+        .nav-links,
+        .btn {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.6);
+            transform: scale(1.02);
+            color: aliceblue;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: #2563EB;
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        a {
+            color: #FFFFFF;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(255, 255, 255, 0.3);
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            color: #2563EB;
+            text-decoration-color: #2563EB;
+        }
+
+        /* Header */
+        header {
+            padding: 8px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 11, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0px;
+        }
+
+        .logo-icon img {
+            width: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .logo-icon img {
+                width: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-icon img {
+                width: 40px;
+
+
+            }
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            opacity: 0.6;
+            margin-left: 5px;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FFFFFF;
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            background: transparent;
+            border: none;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 160px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Project Cards */
+        .showcase-section {
+            padding: 60px 0;
+        }
+
+        .project-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            background: rgba(37, 99, 235, 0.02);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-image {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Background image container */
+        .project-icon {
+            width: 100%;
+            aspect-ratio: 1.5/1;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            margin-bottom: 20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+            /* Default gradient fallback – REPLACE URLS BELOW WITH YOUR IMAGES */
+        }
+
+        /* Overlay icon (optional, remove if image has its own branding) */
+        .project-icon i {
+            font-size: 80px;
+            color: #2563EB;
+            text-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+            background: rgba(11, 11, 15, 0.4);
+            padding: 20px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Specific project background images – CHANGE THESE URLs TO YOUR ACTUAL IMAGES */
+        .project-icon.queueflow {
+            background-image: url('assets/demo3.png'), linear-gradient(145deg, #1a1f30, #0f121c);
+        }
+
+        .project-icon.forkflame {
+            background-image: url('assets/demo2.png'), linear-gradient(145deg, #1a1f30, #0f121c);
+        }
+
+        .project-icon.weddingshare {
+            background-image: url('assets/project4.png'), linear-gradient(145deg, #1a1f30, #0f121c);
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 30px;
+            font-size: 13px;
+            color: #2563EB;
+            margin-bottom: 16px;
+            align-self: flex-start;
+        }
+
+        .project-content h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 24px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 15px;
+        }
+
+        .feature-list i {
+            color: #2563EB;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Contact Banner */
+        .contact-banner {
+            margin: 40px 0;
+            padding: 48px;
+            background: linear-gradient(145deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.05));
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 40px;
+            text-align: center;
+        }
+
+        .contact-banner h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .contact-banner p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .social-links a:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* ... existing styles ... */
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .footer-section .logo-wrapper {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .footer-bottom-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: rgba(11, 11, 15, 0.98);
+                backdrop-filter: blur(12px);
+                padding: 30px 20px;
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+                z-index: 999;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            header>.container>nav>div:last-child {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav.show {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: rgba(11, 11, 15, 0.98);
+                padding: 30px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 99;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .nav.show a {
+                padding: 12px 0;
+            }
+
+            header .btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .page-header h1 {
+                font-size: 42px;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+
+        /* Cookie Popup */
+        .cookie-popup {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            max-width: 460px;
+            background: rgba(11, 11, 15, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(37, 99, 235, 0.45);
+            border-radius: 32px;
+            padding: 22px 26px;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cookie-popup.initial-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px);
+            pointer-events: none;
+        }
+
+        .cookie-popup.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cookie-header {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .cookie-icon {
+            background: rgba(37, 99, 235, 0.15);
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563EB;
+        }
+
+        .cookie-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            background: linear-gradient(135deg, #fff, #b0c8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: 14px;
+        }
+
+        .cookie-btn {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-family: 'Sora', sans-serif;
+            cursor: pointer;
+            background: transparent;
+            color: white;
+            border: 1.5px solid transparent;
+        }
+
+        .cookie-btn.accept {
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-wrapper">
+                    <div class="logo-icon"><img src="assets/logo.png" alt="INFLUXYN"></div>
+                    <div>
+                        <div class="logo-text">INFLUXYN</div>
+                        <div class="logo-sub">YAGI Influx Solutions</div>
+                    </div>
+                </div>
+                <button class="nav-toggle" id="nav-toggle">&#9776;</button>
+                <div class="nav-links" id="nav">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="service.html">Services</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div>
+                    <a href="contact.html" class="btn btn-primary">Contact Me</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container" data-aos="fade-up">
+                <h1>Live <span class="gradient-text">Demos</span></h1>
+                <p>Experience our innovative solutions in action. If something catches your eye, reach out—we'll set up
+                    a personalized demo.</p>
+            </div>
+        </section>
+
+        <section class="showcase-section">
+            <div class="container">
+                <div class="project-grid">
+
+                    <!-- QUEUEFLOW -->
+                    <div class="project-card" data-aos="fade-up">
+                        <div class="project-image">
+                            <!-- BACKGROUND IMAGE: Replace with your actual image -->
+                            <div class="project-icon queueflow">
+
+                            </div>
+                            <span class="project-tag"><i class="fas fa-tag"></i> Queue Management</span>
+                        </div>
+                        <div class="project-content">
+                            <h2>QueueFlow</h2>
+                            <p class="project-description">
+                                📲 Know Exactly Who's Next. Give customers back their time—and peace of mind.
+                                QueueFlow is the dynamic, real‑time queue management system for medical practices,
+                                salons, service centers, and consultants.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Live number now being served</li>
+                                <li><i class="fas fa-check-circle"></i> Each customer's precise spot in line</li>
+                                <li><i class="fas fa-check-circle"></i> Clear estimated wait times for everyone</li>
+                                <li><i class="fas fa-check-circle"></i> "NEXT UP" confirmation to reduce anxiety</li>
+                                <li><i class="fas fa-check-circle"></i> Eliminate crowding & build trust</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a href="contact.html?subject=QueueFlow%20Demo%20Request" class="btn btn-primary">
+                                    Request Live Demo</a>
+                                <a href="contact.html" class="btn btn-outline"> Contact
+                                    Us</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORK & FLAME -->
+                    <div class="project-card" data-aos="fade-up">
+                        <div class="project-image">
+                            <!-- BACKGROUND IMAGE: Replace with your actual image -->
+                            <div class="project-icon forkflame">
+
+                            </div>
+                            <span class="project-tag"><i class="fas fa-tag"></i> Restaurant Self‑Service</span>
+                        </div>
+                        <div class="project-content">
+                            <h2>Fork & Flame</h2>
+                            <p class="project-description">
+                                🔥 Revolutionize Your Restaurant Experience. A high‑end self‑service ecosystem that
+                                removes ordering friction and empowers guests with live updates.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Scan & Sit – select table via mobile menu</li>
+                                <li><i class="fas fa-check-circle"></i> Direct ordering from premium digital menu</li>
+                                <li><i class="fas fa-check-circle"></i> Live order status: Prep → Ready to Serve</li>
+                                <li><i class="fas fa-check-circle"></i> Instant KDS sync for kitchen staff</li>
+                                <li><i class="fas fa-check-circle"></i> Admin dashboard: table management & revenue
+                                    metrics</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a href="contact.html?subject=Fork%20%26%20Flame%20Demo%20Request"
+                                    class="btn btn-primary"> Request Live Demo</a>
+                                <a href="contact.html" class="btn btn-outline"> Contact
+                                    Us</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WEDDING SHARE -->
+                    <div class="project-card" data-aos="fade-up">
+                        <div class="project-image">
+                            <!-- BACKGROUND IMAGE: Replace with your actual image -->
+                            <div class="project-icon weddingshare">
+
+                            </div>
+                            <span class="project-tag"><i class="fas fa-tag"></i> EventShare</span>
+                        </div>
+                        <div class="project-content">
+                            <h2>EventShare</h2>
+                            <p class="project-description">
+                                🥂 Capture the magic of your big day in real‑time! Guests upload photos instantly—no
+                                more chasing relatives after the honeymoon.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Live guest uploads during the event</li>
+                                <li><i class="fas fa-check-circle"></i> One‑click high‑quality downloads</li>
+                                <li><i class="fas fa-check-circle"></i> Real‑time gallery sync (elegant & private)</li>
+                                <li><i class="fas fa-check-circle"></i> Simple link or custom QR code access</li>
+                                <li><i class="fas fa-check-circle"></i> Planner portal: unlimited galleries, password
+                                    protection, analytics</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a href="https://es.influxyn.online" class="btn btn-primary">
+                                    Request Live Demo</a>
+                                <a href="contact.html" class="btn btn-outline"> Contact
+                                    Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Banner -->
+                <div class="contact-banner" data-aos="fade-up">
+                    <h3>Ready to bring clarity to your business?</h3>
+                    <p>Whether it's queue management, restaurant self‑service, or a live photo gallery, INFLUXYN builds
+                        solutions that flow.</p>
+                    <a href="contact.html" class="btn btn-primary" style="padding: 16px 40px; font-size: 18px;">
+                        <i class="fas fa-comment-dots"></i>  Let's Talk
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <div class="logo-wrapper" style="margin-bottom: 16px;">
+                        <div class="logo-icon"><img src="assets/logo.png" alt="Logo"></div>
+                        <h3>INFLUXYN</h3><br>
+                    </div>
+                    <p style="opacity: 0.6; font-size: 14px;">YAGI Influx Solutions — Engineering Smart Systems.
+                        Powering Digital
+                        Flow.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="comunity.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>92/38, St Mary's Lane</p>
+                    <p>Mattakkuliya, Colombo 15</p>
+                    <p>Sri Lanka.</p>
+                    <p>Phone: (075) 034-8396</p>
+                    <p>Email: yagiinfluxsolutions@gmail.com</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1gZJbpxYVM/" aria-label="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/94750348396?text=Hi" aria-label="WhatsApp"><i
+                                class="fab fa-whatsapp"></i></a>
+                        <a href="https://lk.linkedin.com/in/yagika-silva-b1b6ab254" aria-label="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.tiktok.com/@yagiinfluxsolutions" aria-label="TikTok"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <b>INFLUXYN</b> by YAGI Influx Solutions. All rights reserved. — "Where Innovation Flows"
+                </p>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="help.html">Help Center</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Popup -->
+    <div class="cookie-popup initial-hidden" id="cookiePopup">
+        <div class="cookie-header">
+            <div class="cookie-icon"><i class="fas fa-microchip"></i></div>
+            <div>
+                <div class="cookie-title">Plug into cookies? <span class="cookie-led"></span></div>
+                <div class="cookie-sub">USB · data flow optimized</div>
+            </div>
+        </div>
+        <div class="cookie-text">
+            We use essential cookies to ensure our site flows smoothly. By clicking "Accept & Plug", you agree to our
+            use of cookies.
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <div class="cookie-actions">
+            <button class="cookie-btn accept" id="acceptCookiesBtn">Accept & Plug</button>
+            <button class="cookie-btn decline" id="declineCookiesBtn">Decline</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+
+        // Cookie popup (demo)
+        (function () {
+            const popup = document.getElementById('cookiePopup');
+            const accept = document.getElementById('acceptCookiesBtn');
+            const decline = document.getElementById('declineCookiesBtn');
+            if (!localStorage.getItem('influxyn_cookie_consent')) {
+                setTimeout(() => popup.classList.remove('initial-hidden'), 500);
+            }
+            accept.addEventListener('click', () => {
+                localStorage.setItem('influxyn_cookie_consent', 'accepted');
+                popup.classList.add('hidden');
+            });
+            decline.addEventListener('click', () => {
+                localStorage.setItem('influxyn_cookie_consent', 'declined');
+                popup.classList.add('hidden');
+            });
+        })();
+
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const nav = document.getElementById('nav');
+
+        navToggle.addEventListener('click', () => {
+            nav.classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>
